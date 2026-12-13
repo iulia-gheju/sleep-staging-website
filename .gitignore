@@ -1,0 +1,15 @@
+/_site/
+/.quarto/
+/.Rproj.user/
+.Rhistory
+.RData
+.Renviron
+.DS_Store
+*.xlsx
+*.ris
+*.bib
+*.csv
+!data/annual.csv
+!data/metrics.csv
+!data/top_keywords.csv
+!data/selection.csv
