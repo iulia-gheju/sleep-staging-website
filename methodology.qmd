@@ -58,11 +58,7 @@ TITLE-ABS-KEY(
 )
 ```
 
-An exploratory run returned 70 results. The exact filter state and its correspondence to the saved exports are unknown, so 70 is not added to the export counts.
-
 ### 4. Proposed follow-up on errors
-
-This refinement targets stage-specific results. No completed search or retrieval count is documented for it.
 
 ```text
 TITLE-ABS-KEY(
@@ -73,9 +69,6 @@ TITLE-ABS-KEY(
 )
 ```
 
-::: {.note}
-The original search dates and full per-query counts were not retained. The four files overlap and do not correspond one-to-one to the four expressions. A new search should record its own execution date, filters and counts before exporting.
-:::
 
 ## Selection flow
 
