@@ -1,0 +1,33 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - findings.qmd
+    - methodology.qmd
+    - evidence.qmd
+    - reproduce.qmd
+  resources:
+    - assets/
+    - data/
+
+website:
+  title: "Sleep Signals"
+  site-url: "https://iulia-gheju.github.io/sleep-staging-website/"
+  search: false
+  favicon: assets/mark.svg
+
+format:
+  html:
+    theme: none
+    css: assets/site.css
+    toc: false
+    anchor-sections: false
+    title-block-style: none
+    include-before-body: _header.html
+    include-after-body: _footer.html
+    include-in-header:
+      text: |
+        <meta name="theme-color" content="#fbfbf7">
+        <script defer src="assets/site.js"></script>
+    lang: en

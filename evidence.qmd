@@ -1,0 +1,68 @@
+---
+pagetitle: "Evidence"
+description: "Eight studies help separate the contribution of a signal from the effects of model design, recording conditions and evaluation choices."
+---
+
+::: {.article}
+::: {.overline}
+Evidence  /  Sleep Signals
+:::
+
+# What changes when a signal is added?
+
+::: {.lead}
+Eight studies help separate the contribution of a signal from the effects of model design, recording conditions and evaluation choices.
+:::
+
+## Four comparisons
+
+Electroencephalography (EEG) measures electrical brain activity. Electrooculography (EOG) records eye movements, and electromyography (EMG) captures muscle activity. A comparison of the following inputs can test the additional information each provides.
+
+| Configuration | Question |
+|:---|:---|
+| EEG | Which errors occur with the baseline alone? |
+| EEG + EOG | Which of those errors change when eye movement information is added? |
+| EEG + EMG | Does muscle activity change the same errors or different ones? |
+| EEG + EOG + EMG | Does combining both signals correct errors that either one alone leaves unresolved? |
+
+## Evidence from eight papers
+
+These comparisons summarize the preliminary appraisal in Table II of the study. They cover selected examples from the 37 eligible reading candidates.
+
+### Comparing the signals
+
+[Jain and Ramakrishnan (2024)](https://doi.org/10.1109/JBHI.2023.3339713) already compare the four configurations alongside selective use of modalities. A follow-up should examine which individual errors change, rather than treating the four-way comparison as new.
+
+[Ellis et al. (2021)](https://doi.org/10.1109/EMBC46164.2021.9630506) replace individual signals with noise-like values after training. This tests how much the trained model depends on an input. A model trained without that input may learn different features.
+
+### Interpreting EOG
+
+[Zhang et al. (2024)](https://doi.org/10.3390/brainsci14121201) compare EEG, EOG and combinations across four datasets. Differences in channel count, placement and scoring rules matter when comparing the results.
+
+[Zhu et al. (2023)](https://doi.org/10.3390/bioengineering10050573) investigate EEG content present in EOG recordings. A gain after adding EOG cannot automatically be attributed to eye movements alone.
+
+### Controlling the modelling choices
+
+[Chambon et al. (2018)](https://doi.org/10.1109/TNSRE.2018.2813138) examine channel selection and temporal context. Comparing channels fairly requires holding the amount of surrounding sleep data constant.
+
+[Choi et al. (2023)](https://doi.org/10.1177/20552076231163783) vary biosignal combinations and feature-extraction windows with XGBoost. The apparent value of a signal may depend on the chosen time window.
+
+[Sharma et al. (2022)](https://doi.org/10.3390/ijerph19127176) use wavelet and entropy features from EEG, EOG and chin EMG. Their study offers an alternative to neural architectures when evaluating multimodal input.
+
+### Testing on unseen people
+
+[Satapathy et al. (2024)](https://doi.org/10.1186/s12911-024-02522-2) compare epoch-wise and subject-wise testing. Holding participants out of training is the relevant design when the intended use is scoring recordings from new people.
+
+## The question for a future experiment
+
+Suppose a baseline mislabels an N1 epoch as N2. Adding EOG corrects it, but a second epoch that was correctly classified now becomes an error. Accuracy is unchanged, even though the pattern of errors differs.
+
+::: {.note}
+This is an illustrative example, not a result from the reviewed papers. Measuring this exchange requires predictions for the same test epochs from each configuration.
+:::
+
+A future Sleep-EDF Expanded experiment could keep participants, test epochs, channel placement, model family and preprocessing fixed. For Wake, N1, N2, N3 and REM, count both corrected and newly introduced errors. Record the dataset subset and EMG representation before comparing outcomes. Aggregate scores alone cannot reveal those paired changes.
+
+[See how the literature was selected →](methodology.qmd)
+
+:::

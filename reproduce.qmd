@@ -1,0 +1,82 @@
+---
+pagetitle: "Reproduce"
+description: "The site publishes summary data. The separate R repository provides the calculations, tests and instructions for rebuilding the analysis from authorized Scopus exports."
+---
+
+::: {.article}
+::: {.overline}
+Reproduce  /  Sleep Signals
+:::
+
+# Run the analysis in R
+
+::: {.lead}
+The site publishes summary data. The separate R repository provides the calculations, tests and instructions for rebuilding the analysis from authorized Scopus exports.
+:::
+
+## Start with the public data
+
+[Download the R project](https://github.com/iulia-gheju/sleep-staging-scripts/archive/refs/heads/main.zip) and extract it. Open the directory containing `run.R` as an RStudio project. In the Console, run:
+
+```r
+source("run.R")
+```
+
+Alternatively, use the Terminal:
+
+```sh
+Rscript --vanilla tests/check.R
+Rscript --vanilla run.R public
+```
+
+The analysis was tested with R 4.5.0 and uses standard R packages. Open `output/public/checks.csv` to compare observed and expected values. [GitHub Actions](https://github.com/iulia-gheju/sleep-staging-scripts/actions/workflows/check.yml) also runs the checks and provides downloadable public results.
+
+## What should match?
+
+| Check | Expected result |
+|:---|---:|
+| Publications | 144 |
+| Years | 2015–2024 |
+| Total recorded citations | 4,687 |
+| Mean / median citations | 32.55 / 10.5 |
+| h-index / g-index | 32 / 66 |
+| Authors per publication | 4.71 |
+| Public benchmark checks | 45 of 45 |
+| Record-level benchmark checks | 70 of 70 |
+
+The public analysis reconstructs citation and team-size distributions. It plots saved keyword and selection summaries. It cannot infer who collaborated or which keywords appeared together from those summaries alone.
+
+## Rebuild from Scopus exports
+
+Use the [search strategy](methodology.qmd) and export Scopus CSV with identifiers, authors, citations, affiliations, keywords and references. Keep identifiers as text. Place the four archived CSV files in the local `data` folder, or use the consolidated CSV. Follow the [file naming guide](https://github.com/iulia-gheju/sleep-staging-scripts/blob/main/docs/reproduce.md).
+
+Choose one command in the terminal:
+
+```sh
+# Four original exports
+Rscript --vanilla run.R exports data
+
+# Alternative: consolidated file
+Rscript --vanilla run.R merged data/Updated_bibliography.csv
+```
+
+The archived files give the same 144 eligible IDs through either route. Fresh exports can differ because records and citation counts change. The 70 checks cover indicators and annual counts. They do not certify every network layout or recover missing search history.
+
+## Download the study summaries
+
+- [Annual publications and citations (CSV)](data/annual.csv)
+- [Performance and metadata indicators (CSV)](data/metrics.csv)
+- [Ten leading author keywords (CSV)](data/top_keywords.csv)
+- [Identifier-based selection audit (CSV)](data/selection.csv)
+- [Evidence sheet with eight DOIs (CSV)](https://github.com/iulia-gheju/sleep-staging-scripts/blob/main/reference/evidence.csv)
+
+The [methods dictionary](https://github.com/iulia-gheju/sleep-staging-scripts/blob/main/docs/methods.md) describes the equations, counting rules, missing fields and network settings. The downloadable summaries come from the R analysis. No raw database export is published.
+
+## Project information
+
+**Evaluating the contribution of EOG and EMG to EEG-based sleep-stage classification**<br>
+Iulia Maria Gheju, West University of Timișoara, Romania.
+
+[Analysis repository](https://github.com/iulia-gheju/sleep-staging-scripts) · [Quarto website source](https://github.com/iulia-gheju/sleep-staging-website)
+
+:::

@@ -13,3 +13,5 @@
 !data/metrics.csv
 !data/top_keywords.csv
 !data/selection.csv
+
+**/*.quarto_ipynb

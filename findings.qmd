@@ -1,0 +1,102 @@
+---
+pagetitle: "Findings"
+description: "Most papers appeared in the second half of the decade. A small group of publications accounts for more than half of all recorded citations."
+---
+
+::: {.article}
+::: {.overline}
+Findings  /  Sleep Signals
+:::
+
+# What the 144 papers show
+
+::: {.lead}
+Most papers appeared in the second half of the decade. A small group of publications accounts for more than half of all recorded citations.
+:::
+
+## Publication and citation patterns
+
+The corpus includes 87 journal articles, 51 conference papers and six book chapters in 98 publication sources. The average was 14.4 papers per active year.
+
+| Period | Papers | Share of papers | Recorded citations |
+|:---|---:|---:|---:|
+| 2015–2019 | 35 | 24.31% | 2,218 |
+| 2020–2024 | 109 | 75.69% | 2,469 |
+| **Total** | **144** | **100%** | **4,687** |
+
+The later period contains over three times as many papers, yet the two groups have similar citation totals. Older publications have had longer to accumulate citations. [Explore the annual chart](index.qmd#trend).
+
+| Citation measure | Result |
+|:---|---:|
+| Mean / median citations per paper | 32.55 / 10.5 |
+| Papers with at least one citation | 126 (87.50%) |
+| Uncited papers | 18 |
+| Citations per cited paper | 37.20 |
+| Citations to the top ten papers | 2,498 (53.30%) |
+| Corpus h-index / g-index | 32 / 66 |
+| Papers with ≥10 / ≥100 / ≥200 citations | 73 / 10 / 3 |
+
+The median is a better guide to a typical paper here. The highly cited papers pull the mean upwards. The h-index means 32 papers received at least 32 citations each; the g-index of 66 means the top 66 received at least 66² citations collectively, but the next rank failed its threshold.
+
+## Which papers attracted attention?
+
+The leading documents serve different purposes. A general chapter introduces the recording method, while a multimodal architecture paper is more directly relevant to the choice of signals.
+
+| Publication (short title) | Year | Citations |
+|:---|---:|---:|
+| [Polysomnography](https://doi.org/10.1016/B978-0-444-64032-1.00025-4) | 2019 | 591 |
+| [Temporal sleep stage classification using multimodal time series](https://doi.org/10.1109/TNSRE.2018.2813138) | 2018 | 579 |
+| [U-Sleep](https://doi.org/10.1038/s41746-021-00440-5) | 2021 | 356 |
+| [Sleep stage classification using single-channel EOG](https://doi.org/10.1016/j.compbiomed.2018.08.022) | 2018 | 176 |
+| [Residual attention for EEG sleep staging](https://doi.org/10.1109/JBHI.2020.2978004) | 2020 | 170 |
+
+## Authors and collaboration
+
+Only one paper was written by a single author. The other 143 were co-authored. The 678 author appearances correspond to 4.71 authors per paper, with a collaborative coefficient of 0.7315. The 32-paper h-core contains 148 distinct author IDs, and the 73 papers with ten or more citations contain 345.
+
+| Author | Papers | Citation credit |
+|:---|---:|---:|
+| Santosh Kumar Satapathy | 14 | 154 |
+| U. Rajendra Acharya | 7 | 430 |
+| Manish Sharma | 6 | 379 |
+| Wei Chen | 6 | 163 |
+| D. Loganathan | 5 | 105 |
+
+Each author receives credit for all the citations of a shared paper, so the credits overlap. The original interface counted 547 author names. Using Scopus IDs instead gives 571, avoiding some ambiguity from shared surnames and initials.
+
+The co-authorship network has 1,557 distinct pairs and 96 connected groups, including one isolated author. The largest group links 29 people through seven papers. They need not all have worked on the same paper.
+
+## Where were the authors based?
+
+Only 84 papers have usable affiliations in the archived exports. India appears on 28, China on 17 and the United States on 12. Each country is counted once per paper, and international papers contribute to more than one country.
+
+The most repeated exact address belongs to the Department of Bioinformatics and Medical Engineering at Asia University, Taiwan (four papers). Different department names and postal formats can split one university across several entries.
+
+::: {.note}
+An earlier analysis added external affiliations and reported China (46), India (38) and the United States (16) across 144 papers. Those extra record-level mappings are unavailable. The 84-paper distribution is the one the archived exports can reproduce.
+:::
+
+## How often are the signals mentioned?
+
+Only 78 publications include author keywords. After trimming spaces and converting terms to lowercase, 260 distinct terms remain. Abbreviations and longer forms are separate.
+
+| Author keyword | Papers | Share of 78 |
+|:---|---:|---:|
+| Sleep stage classification | 15 | 19.23% |
+| Sleep stages | 15 | 19.23% |
+| EEG | 14 | 17.95% |
+| Deep learning | 12 | 15.38% |
+| EOG | 12 | 15.38% |
+| Machine learning | 9 | 11.54% |
+| Polysomnography | 9 | 11.54% |
+| EMG | 8 | 10.26% |
+| Sleep staging | 8 | 10.26% |
+| Electrooculogram (EOG) | 7 | 8.97% |
+
+EOG and EMG appeared together in six keyword lists; EEG and EOG in five; EEG and EMG in five. A keyword pair helps locate papers to read. It does not show that the authors tested those signals against the same baseline.
+
+EOG appeared in five of 20 keyword-covered papers in 2015–2019 (25%) and seven of 58 in 2020–2024 (12.07%). The count increased while the proportion fell. Missing metadata limits what this says about the field.
+
+[Compare the eight selected studies →](evidence.qmd)
+
+:::

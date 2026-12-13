@@ -1,0 +1,37 @@
+---
+pagetitle: "Sleep staging beyond EEG"
+description: "A bibliometric investigation of 144 papers on the contribution of EOG and EMG to EEG-based sleep stage classification."
+---
+
+```{=html}
+<main>
+<section class="hero wrap">
+<div class="intro">
+<div class="overline">Bibliometric study <span> / </span> 2015–2024</div>
+<h1>Sleep staging<br><em>beyond EEG</em></h1>
+<p class="lead">What do eye movements and muscle activity add to EEG-based sleep stage classification?</p>
+<div class="actions"><a class="button" href="findings.html">Explore findings <span>→</span></a><a class="second" href="methodology.html">View methodology <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16L16 4M5 4H16V15"/></svg></a></div>
+</div>
+<div class="illustration"><img src="assets/signals.svg" width="610" height="452" alt="Illustration of the three signal types. EEG records brain activity, EOG eye movement and EMG muscle activity at the chin. The traces are schematic."></div>
+</section>
+<div class="stats"><dl class="wrap">
+<div><dt>Publications</dt><dd>144</dd></div>
+<div><dt>Publication sources</dt><dd>98</dd></div>
+<div><dt>Distinct author IDs</dt><dd>571</dd></div>
+<div><dt>Recorded citations</dt><dd>4,687</dd></div>
+</dl></div>
+<section class="wrap section" id="trend">
+<div class="chart-heading"><div><div class="overline">Annual trends</div><h2>A decade of sleep staging</h2></div>
+<div class="switch" aria-label="Chart measure" role="group"><button data-mode="papers" aria-pressed="true">Publications</button><button data-mode="citations" aria-pressed="false">Citations</button></div></div>
+<div class="graph" id="graph"></div>
+<p class="caption" id="readout" aria-live="polite">Of the 144 papers, 109 were published in 2020–2024. The annual count peaked at 31 in 2024.</p>
+<a class="textlink" href="data/annual.csv" download>Download annual data ↓</a>
+</section>
+<section class="wrap section split">
+<div><div class="overline">Research question</div><h2>Which errors change when a signal is added?</h2></div>
+<div><p>Two classifiers can achieve the same accuracy while making different mistakes. An eye movement signal might correct a missed REM epoch while introducing another error elsewhere.</p>
+<p>This review examines the evidence for comparing EEG alone with EEG + EOG, EEG + EMG and all three signals. The 144 publications describe existing work. No new classifier was trained for this analysis.</p>
+<a class="textlink" href="evidence.html">Compare eight studies →</a></div>
+</section>
+</main>
+```

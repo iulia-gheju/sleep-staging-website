@@ -1,0 +1,126 @@
+---
+pagetitle: "Methodology"
+description: "The investigation covers English-language articles, conference papers and book chapters on automatic sleep staging published from 2015 through 2024."
+---
+
+::: {.article}
+::: {.overline}
+Methodology  /  Sleep Signals
+:::
+
+# From search to selection
+
+::: {.lead}
+The investigation covers English-language articles, conference papers and book chapters on automatic sleep staging published from 2015 through 2024.
+:::
+
+## Research questions
+
+1. Which studies and research groups inform comparisons between EEG, EOG and EMG?
+2. Which topics connect multimodal sleep staging with errors in individual stages?
+3. What can we infer about each signal when datasets, models or validation procedures differ?
+
+## Search strategy
+
+Scopus supplied the quantitative corpus. Google Scholar supported exploratory searches. No additional Scholar-only records could be identified. Search terms combined a sleep classification task with physiological measurements. Related expressions were joined with OR, and distinct concepts with AND.
+
+The vocabulary was subsequently checked against [Medical Subject Headings](https://www.nlm.nih.gov/mesh/introduction.html), including Sleep Stages, Electroencephalography, Electrooculography, Electromyography, Polysomnography and Deep Learning. This was a terminology check after retrieval. Requiring a particular algorithm in every query would have excluded other approaches.
+
+### 1. Initial exploration
+
+```text
+"sleep staging" EEG EOG EMG
+```
+
+### 2. Expand the signal terminology
+
+The Scopus search required EEG together with either EOG or EMG. It allowed full and abbreviated signal names.
+
+```text
+TITLE-ABS-KEY(
+  ("sleep staging" OR "sleep stage classification"
+   OR "automatic sleep scoring")
+  AND (EEG OR electroencephalogra*)
+  AND (EOG OR electrooculogra* OR EMG OR electromyogra*)
+)
+```
+
+### 3. Broaden coverage
+
+This search allowed a paper to describe polysomnography or multimodal recordings without explicitly naming every channel.
+
+```text
+TITLE-ABS-KEY(
+  (sleep W/3 stag* OR "sleep scoring"
+   OR "sleep classification" OR "sleep state classification")
+  AND (EEG OR EOG OR EMG OR polysomnograph*
+       OR PSG OR multimodal OR multichannel)
+)
+```
+
+An exploratory run returned 70 results. The exact filter state and its correspondence to the saved exports are unknown, so 70 is not added to the export counts.
+
+### 4. Proposed follow-up on errors
+
+This refinement targets stage-specific results. No completed search or retrieval count is documented for it.
+
+```text
+TITLE-ABS-KEY(
+  ("sleep staging" OR "sleep stage classification")
+  AND (EOG OR EMG OR multimodal)
+  AND (misclassif* OR confusion OR "error analysis"
+       OR "class-wise" OR "stage-specific" OR "per-class")
+)
+```
+
+::: {.note}
+The original search dates and full per-query counts were not retained. The four files overlap and do not correspond one-to-one to the four expressions. A new search should record its own execution date, filters and counts before exporting.
+:::
+
+## Selection flow
+
+The four Scopus workbooks contained 100, 55, 59 and 61 records. The R audit matches nonempty Scopus EIDs or normalized DOIs and flags title matches for review. It applies the publication period after merging.
+
+```{=html}
+<ol class="flow" aria-label="Record selection in the R audit">
+<li><strong>275</strong>Exported rows</li>
+<li><strong>175</strong>Distinct records</li>
+<li><strong>−31</strong>Outside 2015–2024</li>
+<li><strong>144</strong>Included papers</li>
+</ol>
+```
+
+| Selection step | Saved merge | R audit |
+|:---|---:|---:|
+| Exported rows | 275 | 275 |
+| Removed during consolidation | 101 | 100 |
+| Remaining before date filter | 174 | 175 |
+| Before 2015 | 8 | 9 |
+| After 2024 | 22 | 22 |
+| Further type or known language exclusions | 0 | 0 |
+| **Included** | **144** | **144** |
+
+The saved merge omitted a 2010 entry titled *Monitoring and Staging Human Sleep*. A 2023 entry shares its title but has different identifiers. The audit retains both before applying the year filter. Both paths produce the same 144 eligible Scopus IDs.
+
+The language field was populated for 84 papers, all English. The remaining records were retained under the original search restrictions, with their language marked as unknown. Of 45 papers shortlisted separately for reading, 37 matched the eligible corpus and eight were published in 2025.
+
+## Appraisal and synthesis
+
+OpenRefine supported visual inspection. The R scripts calculate publication and citation indicators, count author IDs and build collaboration and keyword networks. Co-citation links references cited together. Bibliographic coupling links corpus papers that cite common sources. These connections suggest which papers to read alongside each other.
+
+For each selected study, the comparison considers the dataset, signals and channel locations, feature extraction, temporal context, participant separation, and stage-specific evaluation. Reported accuracy is interpreted within each experimental design.
+
+## PRISMA reporting scope
+
+The [PRISMA 2020 checklist](https://www.prisma-statement.org/prisma-2020-checklist) and [flow guidance](https://www.prisma-statement.org/prisma-2020-flow-diagram) inform this audit. The counts describe bibliographic records. There is no verified count of full texts sought, unavailable or excluded, and no formal risk-of-bias assessment.
+
+| Items | Available information |
+|:---|:---|
+| 4–7 | Research questions, eligibility, sources and queries |
+| 8–10 | Deduplication, record selection and appraisal fields |
+| 13 | Descriptive statistics and structured study comparisons |
+| 16a–b | Record flow, year exclusions and unresolved reporting gaps |
+| 17 | Preliminary characteristics of eight selected studies |
+| 27 | [Code, aggregate data and replication instructions](reproduce.qmd) |
+
+:::
