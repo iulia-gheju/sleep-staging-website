@@ -103,17 +103,4 @@ OpenRefine supported visual inspection. The R scripts calculate publication and 
 
 For each selected study, the comparison considers the dataset, signals and channel locations, feature extraction, temporal context, participant separation, and stage-specific evaluation. Reported accuracy is interpreted within each experimental design.
 
-## PRISMA reporting scope
-
-The [PRISMA 2020 checklist](https://www.prisma-statement.org/prisma-2020-checklist) and [flow guidance](https://www.prisma-statement.org/prisma-2020-flow-diagram) inform this audit. The counts describe bibliographic records. There is no verified count of full texts sought, unavailable or excluded, and no formal risk-of-bias assessment.
-
-| Items | Available information |
-|:---|:---|
-| 4–7 | Research questions, eligibility, sources and queries |
-| 8–10 | Deduplication, record selection and appraisal fields |
-| 13 | Descriptive statistics and structured study comparisons |
-| 16a–b | Record flow, year exclusions and unresolved reporting gaps |
-| 17 | Preliminary characteristics of eight selected studies |
-| 27 | [Code, aggregate data and replication instructions](reproduce.qmd) |
-
 :::
